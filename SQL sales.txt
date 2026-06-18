@@ -1,0 +1,29 @@
+->Q) create a table for sales
+1,what is the highest sale
+2)what is lowest sale
+3)what is the total sale
+4)how many sales happened
+5)calculate average sales
+->subquery: A subquery is a query inside another query.
+
+CREATE TABLE Sales (
+    Sale_ID INT PRIMARY KEY,
+    Product_Name VARCHAR(50),
+    Sale_Amount DECIMAL(10,2)
+);
+INSERT INTO Sales (Sale_ID, Product_Name, Sale_Amount) VALUES
+(1, 'Laptop', 50000),
+(2, 'Mobile', 25000),
+(3, 'Tablet', 15000),
+(4, 'Headphones', 3000),
+(5, 'Smart Watch', 10000);
+SELECT MAX(Sale_Amount) AS Highest_Sale
+FROM Sales;
+SELECT MIN(Sale_Amount) AS Lowest_Sale
+FROM Sales;
+SELECT SUM(Sale_Amount) AS Total_Sale
+FROM Sales;
+SELECT COUNT(*) AS Number_Of_Sales
+FROM Sales;
+SELECT AVG(Sale_Amount) AS Average_Sale
+FROM Sales;
