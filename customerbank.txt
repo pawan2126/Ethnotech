@@ -1,0 +1,40 @@
+CREATE TABLE Customer (
+    customer_id INT PRIMARY KEY,
+    customer_name VARCHAR(50),
+    account_no VARCHAR(20) UNIQUE,
+    balance DECIMAL(10,2)
+);
+CREATE TABLE Transactions (
+    transaction_id INT PRIMARY KEY,
+    customer_id INT,
+    transaction_amount DECIMAL(10,2),
+    transaction_date DATE,
+    FOREIGN KEY (customer_id) REFERENCES Customer(customer_id)
+);
+INSERT INTO Customer
+VALUES
+(1, 'Ravi', 'ACC101', 50000),
+(2, 'Sita', 'ACC102', 30000),
+(3, 'Ram', 'ACC103', 45000),
+(4, 'Priya', 'ACC104', 25000);
+INSERT INTO Transactions
+VALUES
+(101, 1, 10000, '2026-06-01'),
+(102, 1, 15000, '2026-06-02'),
+(103, 2, 5000, '2026-06-03'),
+(104, 2, 5000, '2026-06-04'),
+(105, 3, 25000, '2026-06-05');
+SELECT *
+FROM Transactions
+WHERE transaction_amount > 10000;
+SELECT transaction_amount,
+       COUNT(*) AS total_count
+FROM Transactions
+GROUP BY transaction_amount
+HAVING COUNT(*) > 1;
+SELECT c.customer_id,
+       c.customer_name
+FROM Customer c
+LEFT JOIN Transactions t
+ON c.customer_id = t.customer_id
+WHERE t.customer_id IS NULL;
